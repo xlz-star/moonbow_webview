@@ -1,0 +1,18 @@
+{
+  "moonbow": ">=0.12.0 <0.13.0",
+  "ios": { "frameworks": ["WebKit"] },
+  "macos": { "frameworks": ["WebKit"] },
+  "windows": {},
+  "linux": {},
+  "android": {
+    "plugin": "dev.moonbow.webview.WebViewPlugin",
+    "sources": ["android"],
+    "proguard": ["proguard-rules.pro"],
+    "permissions": ["android.permission.INTERNET"]
+  },
+  "ohos": {
+    "plugin": "MoonbowWebViewPlugin",
+    "sources": ["ohos"],
+    "permissions": ["ohos.permission.INTERNET"]
+  }
+}

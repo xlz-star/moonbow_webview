@@ -1,0 +1,33 @@
+import {
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+  "xlz-star/moonbow/scene",
+  "xlz-star/moonbow/ui",
+}
+
+#cfg(target="native")
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/encoding/utf8",
+  "xlz-star/moonbow/background",
+  "xlz-star/moonbow/channel",
+  "xlz-star/moonbow/host",
+  "xlz-star/moonbow/paths",
+}
+
+import {
+  "xlz-star/moonbow/testing",
+  "xlz-star/moonbow_webview" @webview,
+} for "test"
+
+supported_targets = "native+wasm-gc"
+
+options(
+  "native-stub": [ "bridge.c", "apple.c", "windows.c" ],
+  link: { "native": { "stub-cc-flags": "${build.WEBVIEW_FLAGS}" } },
+  targets: {
+    "native.mbt": [ "native" ],
+    "native_wbtest.mbt": [ "native" ],
+    "web.mbt": [ "wasm-gc" ],
+  },
+)

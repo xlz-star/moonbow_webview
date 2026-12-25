@@ -1,0 +1,63 @@
+// 应用配置，可提交到 git。本机相关的覆盖写在 Local.xcconfig（不提交）。
+// Moonbow.xcconfig 由 mb 在每次构建前生成（不提交）：框架路径、版本号、构建号和编译期
+// 常量文件。版本号在 moonbow.json 的 version 里改，不要写在这里。
+
+// ── 应用 ──
+PRODUCT_NAME = Runner
+PRODUCT_BUNDLE_IDENTIFIER = dev.moonbow.example
+APP_DISPLAY_NAME = example
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+IPHONEOS_DEPLOYMENT_TARGET = 16.0
+
+// 签名。真机需要在 Local.xcconfig 填 DEVELOPMENT_TEAM；模拟器自动使用临时签名。
+// mb build ipa 会按导出方式在本机找每个 target 的描述文件，找齐时改用手动签名。
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+CODE_SIGN_IDENTITY[sdk=iphonesimulator*] = -
+
+// ── Moonbow 与 MoonBit ──
+// 框架目录。mb 构建时由 Moonbow.xcconfig 覆盖为应用实际解析到的框架。
+GPUI_ROOT = $(SRCROOT)/../.mooncakes/xlz-star/moonbow
+// 框架宿主和插件的 Swift 源码，由 mb 每次构建前汇集，Xcode 的同步组指向这里。
+MOONBOW_IOS_HOST = $(SRCROOT)/../_build/ios/host
+// 相对应用根目录（含 moon.mod 的目录）的 MoonBit 可执行包。
+MOON_PACKAGE = cmd/ios
+MOON_HOME = $(HOME)/.moon
+// 直接在 Xcode 里构建时的模式；mb 在命令行上传入 --debug、--profile 或 --release 对应的值。
+MOONBOW_BUILD_MODE = release
+MOONBOW_BUILD_MODE[config=Debug] = debug
+
+// ── 平台 ──
+SDKROOT = iphoneos
+SUPPORTED_PLATFORMS = iphoneos iphonesimulator
+TARGETED_DEVICE_FAMILY = 1,2
+ARCHS = arm64
+EXCLUDED_ARCHS = x86_64
+SUPPORTS_MACCATALYST = NO
+ENABLE_USER_SCRIPT_SANDBOXING = NO
+
+// ── 编译 ──
+// 原生链接 MoonBit 静态库，不需要 Debug 动态库和预览用的额外产物。
+ENABLE_DEBUG_DYLIB = NO
+ENABLE_PREVIEWS = NO
+SWIFT_VERSION = 5.0
+SWIFT_OBJC_BRIDGING_HEADER = Runner/Runner-Bridging-Header.h
+SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated
+SWIFT_APPROACHABLE_CONCURRENCY = NO
+CLANG_ENABLE_OBJC_ARC = YES
+CLANG_ENABLE_MODULES = YES
+GCC_C_LANGUAGE_STANDARD = gnu11
+HEADER_SEARCH_PATHS = $(inherited) "$(GPUI_ROOT)/ios" "$(MOON_HOME)/include"
+ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO
+
+// ── 链接 ──
+// gpui_moon.flags 由构建脚本写出，记录 MoonBit 依赖需要的 -framework 和 -l。
+OTHER_LDFLAGS = $(inherited) -ObjC "@$(BUILT_PRODUCTS_DIR)/gpui_moon.flags"
+
+// ── Info.plist ──
+INFOPLIST_FILE = Runner/Info.plist
+GENERATE_INFOPLIST_FILE = NO
+
+#include? "Moonbow.xcconfig"
+#include? "Local.xcconfig"

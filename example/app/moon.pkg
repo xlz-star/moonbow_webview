@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/core/cmp",
+  "moonbitlang/core/debug",
+  "xlz-star/moonbow/appinfo",
+  "xlz-star/moonbow/scene",
+  "xlz-star/moonbow/ui",
+  "xlz-star/moonbow_webview" @webview,
+}
+
+supported_targets = "native"

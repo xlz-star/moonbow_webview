@@ -1,0 +1,105 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xlz-star/moonbow_webview"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "xlz-star/moonbow/scene",
+  "xlz-star/moonbow/ui",
+}
+
+// Values
+pub fn clear_data(@ui.App, done? : () -> Unit) -> Unit
+
+pub fn cookies(@ui.App, String, (Array[(String, String)]) -> Unit) -> Unit
+
+pub fn mock((MockPage) -> Unit) -> Unit
+
+pub fn set_cookie(@ui.App, String, Cookie, done? : (Bool) -> Unit) -> Unit
+
+pub fn unmock() -> Unit
+
+// Errors
+
+// Types and methods
+pub(all) struct Cookie {
+  name : String
+  value : String
+  domain : String?
+  path : String
+  secure : Bool
+  http_only : Bool
+  max_age : Int64?
+}
+pub fn Cookie::new(String, String, domain? : String, path? : String, secure? : Bool, http_only? : Bool, max_age? : Int64) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Decision {
+  Allow
+  Block
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Event {
+  Started(url~ : String)
+  Finished(url~ : String)
+  LoadFailed(url~ : String, code~ : Int32, message~ : String)
+  HttpError(url~ : String, status~ : Int32)
+  StateChanged
+  Message(channel~ : String, text~ : String)
+  Crashed
+  Unavailable(String)
+}
+
+pub struct MockPage {
+  urls : Array[String]
+  htmls : Array[String]
+  commands : Array[String]
+  // private fields
+}
+pub fn MockPage::emit(Self, Event) -> Unit
+pub fn MockPage::navigate(Self, String) -> Decision
+pub fn MockPage::on_script(Self, (String) -> Result[@json.Json, ScriptError]) -> Unit
+pub fn MockPage::set_state(Self, url? : String, title? : String, progress? : Int32, can_go_back? : Bool, can_go_forward? : Bool, loading? : Bool) -> Unit
+
+pub struct NavigationRequest {
+  url : String
+}
+
+pub(all) struct Options {
+  javascript : Bool
+  user_agent : String?
+  background : @scene.Rgba?
+  channels : Array[String]
+  debug : Bool
+}
+pub fn Options::new(javascript? : Bool, user_agent? : String, background? : @scene.Rgba, channels? : Array[String], debug? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ScriptError {
+  Exception(String)
+  Unavailable
+}
+
+type WebView
+pub fn WebView::can_go_back(Self) -> Bool
+pub fn WebView::can_go_forward(Self) -> Bool
+pub fn WebView::dispose(Self) -> Unit
+pub fn WebView::go_back(Self) -> Unit
+pub fn WebView::go_forward(Self) -> Unit
+pub fn WebView::is_loading(Self) -> Bool
+pub fn WebView::load_html(Self, String, base_url? : String) -> Unit
+pub fn WebView::load_url(Self, String, headers? : Array[(String, String)]) -> Unit
+pub fn WebView::new(@ui.App, (Self, Event) -> Unit, on_navigate? : (NavigationRequest) -> Decision, options? : Options) -> Self
+pub fn[T] WebView::new_in(@ui.Context[T], (T, Self, Event, @ui.Context[T]) -> Unit, on_navigate? : (T, NavigationRequest, @ui.Context[T]) -> Decision, options? : Options) -> Self
+pub fn WebView::progress(Self) -> Int32
+pub fn WebView::reload(Self) -> Unit
+pub fn WebView::run_javascript(Self, String, reply? : (Result[@json.Json, ScriptError]) -> Unit) -> Unit
+pub fn WebView::stop(Self) -> Unit
+pub fn WebView::title(Self) -> String
+pub fn WebView::url(Self) -> String
+pub fn WebView::view(Self, interactive? : Bool) -> @ui.Div
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "plugins": {
+    "xlz-star/moonbow_webview": {
+      "module_version": "0.1.0",
+      "manifest": "sha256:f0dfccde2ef794337b487f5a4a744330daf164aeab11c0c07ccd42d2e8964b08",
+      "sources": {
+        "android": "sha256:da375000817b764f2994c23561ace67079cb9d5e410ea92734c593ef8932c03a",
+        "ohos": "sha256:00035e5e8778a83f5ff855d8a37de97b16220da18b93730b8fdf1f8774239bfe"
+      },
+      "requires": {
+        "android": {
+          "plugin": "dev.moonbow.webview.WebViewPlugin",
+          "proguard": [
+            "proguard-rules.pro"
+          ],
+          "permissions": [
+            "android.permission.INTERNET"
+          ]
+        },
+        "ios": {
+          "frameworks": [
+            "WebKit"
+          ]
+        },
+        "ohos": {
+          "plugin": "MoonbowWebViewPlugin",
+          "permissions": [
+            "ohos.permission.INTERNET"
+          ]
+        },
+        "macos": {
+          "frameworks": [
+            "WebKit"
+          ]
+        },
+        "linux": {},
+        "windows": {}
+      }
+    }
+  }
+}
