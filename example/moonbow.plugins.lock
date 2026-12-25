@@ -3,7 +3,7 @@
   "plugins": {
     "xlz-star/moonbow_webview": {
       "module_version": "0.1.0",
-      "manifest": "sha256:f0dfccde2ef794337b487f5a4a744330daf164aeab11c0c07ccd42d2e8964b08",
+      "manifest": "sha256:b6a5cbc11a1a50d561aaebddfd971abffc8fd8d929ed0ee980d6897176f6be43",
       "sources": {
         "android": "sha256:da375000817b764f2994c23561ace67079cb9d5e410ea92734c593ef8932c03a",
         "ohos": "sha256:00035e5e8778a83f5ff855d8a37de97b16220da18b93730b8fdf1f8774239bfe"

@@ -1,6 +1,6 @@
 # Moonbow WebView
 
-在 Moonbow 应用里显示网页，用各平台系统自带的 WebView。0.1.x 适用于 Moonbow 0.12.x。
+在 Moonbow 应用里显示网页，用各平台系统自带的 WebView。0.1.x 需要 [Moonbow](https://github.com/xlz-star/moonbow) 0.13.x 和 CLI 0.13.0 以上。
 
 | 平台 | 实现 |
 |---|---|
