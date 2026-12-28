@@ -1,6 +1,6 @@
 name = "xlz-star/moonbow_webview"
 
-version = "0.1.0"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -15,7 +15,7 @@ description = "System WebView for Moonbow applications on iOS, Android, HarmonyO
 preferred_target = "native"
 
 import {
-  "xlz-star/moonbow@0.13.0",
+  "xlz-star/moonbow@0.14.0",
 }
 
 // Apple 平台的 C 文件按 Objective-C 编译，参数由 build.js 给出。
